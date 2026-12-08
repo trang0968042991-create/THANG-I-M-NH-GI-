@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f766e">
+<title>Cổng Đánh Giá Thang Điểm Điều Dưỡng</title>
+<style>
+:root{
+  --bg:#f3f7f8;--cd:#fff;--tx:#14282e;--mu:#5d7078;--bd:#dbe4e7;
+  --pr:#0f766e;--pr-soft:#ccfbf1;--g:#15803d;--g-bg:#dcfce7;
+  --b:#1d4ed8;--b-bg:#dbeafe;--a:#b45309;--a-bg:#fef3c7;--r:#b91c1c;--r-bg:#fee2e2;
+  color-scheme:light dark
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1a1d;--cd:#16262a;--tx:#e6f0f2;--mu:#93a8ae;--bd:#27393e;
+    --pr:#2dd4bf;--pr-soft:#134e4a;--g:#4ade80;--g-bg:#14532d;
+    --b:#60a5fa;--b-bg:#1e3a8a;--a:#fbbf24;--a-bg:#78350f;--r:#f87171;--r-bg:#7f1d1d
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:10;background:var(--cd);border-bottom:1px solid var(--bd);padding:10px 14px}
+.hd-top{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:1040px;margin:0 auto 8px}
+h1{font-size:17px;margin:0}
+.badge-sync{font-size:12px;padding:6px 11px;border-radius:99px;border:1px solid var(--bd);background:transparent;color:var(--mu);white-space:nowrap;cursor:pointer;font-weight:600}
+nav{display:flex;gap:6px;max-width:1040px;margin:auto}
+nav button{flex:1;padding:10px 8px;border:1px solid var(--bd);background:transparent;color:var(--mu);border-radius:9px;font:600 14px inherit;cursor:pointer;min-height:44px}
+nav button.on{background:var(--pr);border-color:var(--pr);color:#fff}
+main{max-width:1040px;margin:auto;padding:14px}
+.mu{color:var(--mu)}
+input,select,textarea,button{font:inherit}
+input,select,textarea{padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--cd);color:var(--tx);min-width:0;width:100%;font-size:16px;min-height:44px}
+button{padding:10px 14px;border:0;border-radius:8px;background:var(--pr);color:#fff;font-weight:600;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.g{background:transparent;border:1px solid var(--bd);color:var(--tx)}
+button.sm{padding:7px 11px;font-size:13px;min-height:36px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:flex-end}
+.row>div{display:flex;flex-direction:column;gap:3px;flex:1;min-width:140px}
+.row label{font-size:12px;color:var(--mu);font-weight:600}
+#q{flex:2;min-width:120px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pill{padding:6px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--cd);color:var(--mu);font-size:13px;font-weight:600;cursor:pointer}
+.pill.on{background:var(--pr);border-color:var(--pr);color:#fff}
+details{background:var(--cd);border:1px solid var(--bd);border-radius:10px;margin-bottom:10px}
+summary{padding:11px 14px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+.it{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 14px;border-top:1px solid var(--bd)}
+.it-info{display:flex;flex-direction:column;gap:2px}
+.it-title{font-weight:600}
+.it-sub{font-size:12.5px;color:var(--mu)}
+.it button{white-space:nowrap}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:13px;margin:0 0 10px;color:var(--mu);text-transform:uppercase;letter-spacing:.3px}
+.kp{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:12px}
+.kp .card{margin:0}.kp b{font-size:26px;display:block}
+.br{display:grid;grid-template-columns:minmax(110px,190px) 1fr 64px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.br div{background:var(--bg);height:14px;border-radius:7px;overflow:hidden}
+.br i{display:block;height:100%}.br b{text-align:right}
+.sc{overflow-x:auto;max-height:480px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:820px}
+th,td{padding:8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--cd);color:var(--mu);z-index:1}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover{background:var(--bg)}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.lv-low{background:var(--g-bg);color:var(--g)}
+.lv-info{background:var(--b-bg);color:var(--b)}
+.lv-warn{background:var(--a-bg);color:var(--a)}
+.lv-high{background:var(--r-bg);color:var(--r)}
+
+/* Modal đánh giá và chi tiết */
+#md,#det{position:fixed;inset:0;background:var(--bg);z-index:30;display:flex;flex-direction:column}
+#md[hidden],#det[hidden]{display:none}
+.mh{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;background:var(--cd);border-bottom:1px solid var(--bd)}
+.mb{flex:1;overflow-y:auto;padding:14px}
+.mb-in{max-width:860px;margin:auto}
+.mf{padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--cd);border-top:1px solid var(--bd)}
+.mf-in{max-width:860px;margin:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld label{font-size:12px;font-weight:600;color:var(--mu)}
+.crit{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--bd)}
+.crit:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.crit-t{font-weight:700;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:7px}
+.opt{border:1px solid var(--bd);border-radius:9px;padding:9px 10px;cursor:pointer;display:flex;gap:8px;align-items:flex-start;background:var(--cd);transition:border-color .15s,background .15s}
+.opt input{width:auto;margin-top:3px;accent-color:var(--pr)}
+.opt.sel{border-color:var(--pr);background:var(--pr-soft)}
+.opt-pt{font-weight:700;color:var(--pr);margin-left:auto;padding-left:6px;white-space:nowrap}
+
+/* VAS slider */
+.vas-box{padding:8px 0}
+.vas-faces{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin-bottom:8px}
+.vas-btn{padding:8px 2px;border:1px solid var(--bd);border-radius:8px;background:var(--cd);color:var(--tx);font-weight:700;text-align:center;cursor:pointer;font-size:13px}
+.vas-btn span{display:block;font-size:17px;line-height:1.1}
+.vas-btn.sel{border-color:var(--pr);background:var(--pr);color:#fff}
+
+/* NEWS 2 inputs */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.news-item{border:1px solid var(--bd);border-radius:10px;padding:10px;background:var(--cd)}
+.news-item-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:700;font-size:14px}
+.news-hint{font-size:11.5px;color:var(--mu);margin-top:5px}
+
+/* Result banner */
+.res-box{border-radius:11px;padding:12px 14px;border:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.res-score{font-size:22px;font-weight:800}
+.res-act{font-size:13.5px;margin-top:3px}
+.chk-grid{display:flex;flex-wrap:wrap;gap:8px}
+.chk-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--bd);border-radius:99px;cursor:pointer;font-size:13px}
+.chk-chip input{width:auto;accent-color:var(--pr)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14282e;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.err{color:var(--r)}
+@media(max-width:560px){
+  .vas-faces{grid-template-columns:repeat(6,1fr)}
+  .hd-top{flex-wrap:wrap}
+  .mf-in{flex-direction:column;align-items:stretch}
+  .mf-in>div:last-child{display:grid;grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd-top" style="display:block">
+    <h1>🏥 Cổng đánh giá Thang điểm Điều dưỡng / Hộ sinh</h1>
+    <div class="mu" style="font-size:12px">Bệnh viện Sản - Nhi tỉnh Ninh Bình</div>
+  </div>
+  <nav>
+    <button class="on" data-t="a">📋 Đánh giá và Chấm điểm</button>
+    <button data-t="b">📊 Báo cáo và Phân tích</button>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1: DANH MỤC THANG ĐIỂM -->
+  <section id="a">
+    <div class="row">
+      <input id="q" placeholder="Tìm theo tên thang điểm…">
+      <button class="g" id="oa">Mở hết</button>
+      <button class="g" id="ca">Thu gọn</button>
+    </div>
+    <div class="pills" id="pills">
+      <button class="pill on" data-g="all">Tất cả (9)</button>
+      <button class="pill" data-g="pain">Thang điểm Đau (3)</button>
+      <button class="pill" data-g="risk">Nguy cơ và Cảnh báo sớm (6)</button>
+    </div>
+    <div id="cat">
+      <div class="card mu">Đang tải danh sách thang điểm… Nếu bạn đang mở trực tiếp tệp từ ứng dụng Tệp/Zalo trên iPhone, trình xem nhanh sẽ chặn mã chạy; hãy mở bằng đường link web (Google Apps Script, GitHub Pages hoặc Netlify) trên Safari/Chrome.</div>
+    </div>
+  </section>
+
+  <!-- TAB 2: BÁO CÁO VÀ PHÂN TÍCH -->
+  <section id="b" hidden>
+    <div class="card">
+      <h2>Bộ lọc Kỳ báo cáo (Tháng / Quý / Năm) và Khoa phòng</h2>
+      <div class="row">
+        <div><label>Năm</label><select id="fy"></select></div>
+        <div><label>Quý</label>
+          <select id="fqu">
+            <option value="">Tất cả quý</option>
+            <option value="1">Quý 1 (Tháng 1 - 3)</option>
+            <option value="2">Quý 2 (Tháng 4 - 6)</option>
+            <option value="3">Quý 3 (Tháng 7 - 9)</option>
+            <option value="4">Quý 4 (Tháng 10 - 12)</option>
+          </select>
+        </div>
+        <div><label>Tháng</label>
+          <select id="fm">
+            <option value="">Tất cả tháng</option>
+            <option value="01">Tháng 01</option><option value="02">Tháng 02</option><option value="03">Tháng 03</option>
+            <option value="04">Tháng 04</option><option value="05">Tháng 05</option><option value="06">Tháng 06</option>
+            <option value="07">Tháng 07</option><option value="08">Tháng 08</option><option value="09">Tháng 09</option>
+            <option value="10">Tháng 10</option><option value="11">Tháng 11</option><option value="12">Tháng 12</option>
+          </select>
+        </div>
+        <div><label>Từ ngày</label><input type="date" id="df"></div>
+        <div><label>Đến ngày</label><input type="date" id="dt"></div>
+      </div>
+      <div class="row">
+        <div><label>Khoa / Đơn vị</label><select id="fk"></select></div>
+        <div><label>Thang điểm</label><select id="fq"></select></div>
+        <div><label>Mức độ cảnh báo</label>
+          <select id="fl">
+            <option value="">Tất cả mức độ</option>
+            <option value="high">Nguy cơ cao / Đau nặng / Khẩn cấp</option>
+            <option value="warn">Cảnh báo trung bình / Đau vừa</option>
+            <option value="info">Nhẹ / Thấp</option>
+            <option value="low">Bình thường / Không đau</option>
+          </select>
+        </div>
+        <div><label>Tìm NB / Người đánh giá</label><input id="fs" placeholder="Mã NB, tên NB, ĐD…"></div>
+        <button id="lc">Lọc</button>
+        <button class="g" id="btnThisMonth">Tháng này</button>
+        <button class="g" id="btnThisQuarter">Quý này</button>
+        <button class="g" id="rs">Đặt lại</button>
+        <button class="g" id="rf">⟳ Làm mới</button>
+      </div>
+      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:0">
+        <span id="st" class="mu" style="font-size:13px">Đang sẵn sàng.</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" id="syncBadge" class="badge-sync" title="Nhấn để cấu hình link đồng bộ Google Sheet">⚙ Nội bộ (Nhấn gắn Sheet)</button>
+          <button class="g sm" id="btnDemo">+ Nạp dữ liệu mẫu</button>
+          <button class="g sm" id="btnCsv">⬇ Xuất chi tiết (CSV)</button>
+          <button class="sm" id="btnCsvSummary">📊 Xuất báo cáo Tháng/Quý (CSV)</button>
+          <button class="g sm" id="btnClear">🗑 Xóa dữ liệu nội bộ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="kp" id="kp"></div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <h2 style="margin:0">Tổng hợp kết quả lưu trữ theo Tháng và Quý</h2>
+        <div class="pills" id="periodMode" style="margin:0">
+          <button type="button" class="pill on" data-pm="month">Theo Tháng</button>
+          <button type="button" class="pill" data-pm="quarter">Theo Quý</button>
+        </div>
+      </div>
+      <div class="sc" style="max-height:280px">
+        <table style="min-width:680px">
+          <thead>
+            <tr>
+              <th>Kỳ báo cáo</th>
+              <th>Tổng lượt</th>
+              <th>Bình thường / Nhẹ</th>
+              <th>Trung bình / Vừa</th>
+              <th>Cao / Nặng / Khẩn</th>
+              <th>Số khoa</th>
+              <th>Thao tác báo cáo</th>
+            </tr>
+          </thead>
+          <tbody id="tp"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card"><h2>Số lượt đánh giá và cảnh báo theo Khoa</h2><div id="bk"></div></div>
+      <div class="card"><h2>Phân bố lượt đánh giá theo Thang điểm</h2><div id="bs"></div></div>
+    </div>
+
+    <div class="card">
+      <h2>Lịch sử đánh giá (nhấn vào dòng để xem chi tiết / copy tóm tắt HSBA)</h2>
+      <div class="sc">
+        <table>
+          <thead>
+            <tr>
+              <th>Thời gian</th>
+              <th>Tháng / Quý</th>
+              <th>Khoa</th>
+              <th>Người bệnh</th>
+              <th>Người đánh giá</th>
+              <th>Thang điểm</th>
+              <th>Điểm</th>
+              <th>Đánh giá và Cảnh báo</th>
+            </tr>
+          </thead>
+          <tbody id="tb"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL CHẤM ĐIỂM -->
+<div id="md" hidden>
+  <div class="mh">
+    <div>
+      <b id="mt" style="font-size:16px"></b>
+      <div id="msub" class="mu" style="font-size:12.5px"></div>
+    </div>
+    <button class="g sm" id="mc">✕ Đóng</button>
+  </div>
+  <div class="mb">
+    <div class="mb-in">
+      <div class="card">
+        <h2>Thông tin hành chính và Thời điểm đánh giá</h2>
+        <div class="grid2">
+          <div class="fld">
+            <label>Khoa / Đơn vị *</label>
+            <select id="fKhoa"></select>
+          </div>
+          <div class="fld">
+            <label>Mã NB / Số Bệnh án *</label>
+            <input id="fMaNB" placeholder="VD: BA2600123">
+          </div>
+          <div class="fld">
+            <label>Họ tên Người bệnh *</label>
+            <input id="fTenNB" placeholder="VD: Nguyễn Văn A">
+          </div>
+          <div class="fld">
+            <label>Người đánh giá (ĐD/HS) *</label>
+            <input id="fNguoi" placeholder="VD: ĐD. Trần Thị B">
+          </div>
+          <div class="fld">
+            <label>Thời điểm đánh giá</label>
+            <select id="fThoiDiem"></select>
+          </div>
+          <div class="fld">
+            <label>Ghi chú xử trí / Báo BS</label>
+            <input id="fNote" placeholder="VD: Đã báo BS trực, thực hiện y lệnh…">
+          </div>
+        </div>
+      </div>
+
+      <div id="formBody"></div>
+    </div>
+  </div>
+  <div class="mf">
+    <div class="mf-in">
+      <div id="resPreview" style="flex:1;min-width:260px"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="g" id="btnCopy">📋 Copy dán HSBA</button>
+        <button id="btnSave">💾 Lưu đánh giá</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL XEM CHI TIẾT LỊCH SỬ -->
+<div id="det" hidden>
+  <div class="mh">
+    <b id="detTitle">Chi tiết phiếu đánh giá</b>
+    <button class="g sm" id="detClose">✕ Đóng</button>
+  </div>
+  <div class="mb"><div class="mb-in" id="detBody"></div></div>
+</div>
+
+<script>
+/* ==========================================================================
+   CẤU HÌNH ĐỒNG BỘ GOOGLE SHEETS (tương tự Cổng giám sát QTKT)
+   - Dán URL Web App (kết thúc bằng /exec) từ Google Apps Script vào SHEET_API_URL.
+   - Nếu để trống '', phần mềm tự chạy ở chế độ nội bộ (lưu trên trình duyệt và xuất CSV).
+   ========================================================================== */
+const SHEET_API_URL = '';
+
+/* Danh sách khoa/đơn vị */
+const DEPARTMENTS = [
+  'Cấp Cứu',
+  'Hồi sức tích cực - Chống độc',
+  'Khám Bệnh',
+  'Gây Mê Hồi Sức',
+  'Nhà Đẻ',
+  'Sản Thường',
+  'Sản Bệnh',
+  'Phụ Ngoại - KHHGĐ',
+  'Phụ Nội - HTSS',
+  'Điều Trị Yêu Cầu',
+  'Nhi Hô Hấp - Thần Kinh',
+  'Nhi Tim Mạch - TTN - DUMĐ',
+  'Nhi Tiêu Hóa, Huyết Học',
+  'Nhi Bệnh Nhiệt đới',
+  'Nhi Ngoại Tổng Hợp',
+  'Nhi - TMH - RHM - Mắt',
+  'Chẩn Đoán Hình Ảnh',
+  'Xét Nghiệm',
+  'Sơ Sinh',
+  'Khoa Dinh Dưỡng',
+  'Đơn nguyên tâm bệnh - phục hồi chức năng'
+];
+
+const LOCAL_KEY = 'ttyt_nursing_scales_v1';
+const PREF_KEY  = 'ttyt_nursing_prefs_v1';
+const API_KEY   = 'ttyt_sheet_url_v1';
+
+let memRows = [];
+let memPrefs = {};
+function isGasHost(){ return typeof google !== 'undefined' && google.script && google.script.run; }
+function getSheetApiUrl(){
+  try{
+    const qp = new URLSearchParams(location.search).get('api');
+    if(qp) return qp.trim();
+    return (localStorage.getItem(API_KEY) || SHEET_API_URL || '').trim();
+  }catch{ return SHEET_API_URL || ''; }
+}
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+function nowIso(){
+  const d = new Date();
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function fd(d){ return d ? d.split('-').reverse().join('/') : ''; }
+function getMonthStr(d){ return d && d.length >= 7 ? d.slice(0, 7) : ''; }
+function getQuarterNum(d){ const m = parseInt((d || '').slice(5, 7), 10); return m ? Math.ceil(m / 3) : 0; }
+function getQuarterStr(d){ const q = getQuarterNum(d); return q ? `Quý ${q}/${d.slice(0, 4)}` : ''; }
+function normalizeRec(x){
+  const ts = String(x.ts || '');
+  const d = String(x.d || ts.slice(0, 10));
+  return {
+    ...x,
+    ts,
+    d,
+    month: x.month || getMonthStr(d),
+    quarter: x.quarter || getQuarterStr(d)
+  };
+}
+function toast(msg){
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2600);
+}
+
+/* ==========================================================================
+   ĐỊNH NGHĨA 9 THANG ĐIỂM CHUẨN (THEO TÀI LIỆU TTYT CAM LÂM)
+   ========================================================================== */
+const SCALES = [
+  /* 1. VAS */
+  {
+    id:'VAS', group:'pain', groupName:'Nhóm Thang điểm Đánh giá Đau',
+    name:'Thang điểm đánh giá mức độ đau (VAS)',
+    sub:'Áp dụng cho người lớn và trẻ em ≥ 7 tuổi có khả năng tự đánh giá',
+    timings:['Đánh giá định kỳ','Lúc nhận NB','Sau phẫu thuật','Sau thủ thuật','Trước/sau dùng thuốc giảm đau','Tình trạng NB thay đổi'],
+    type:'vas'
+  },
+  /* 2. FLACC */
+  {
+    id:'FLACC', group:'pain', groupName:'Nhóm Thang điểm Đánh giá Đau',
+    name:'Thang điểm đánh giá mức độ đau FLACC',
+    sub:'Áp dụng cho trẻ em < 7 tuổi (5 tiêu chí: Khuôn mặt, Chân, Hoạt động, Khóc, Động viên)',
+    timings:['Đánh giá định kỳ','Lúc nhận NB','Sau phẫu thuật','Sau thủ thuật','Trước/sau dùng thuốc giảm đau','Tình trạng NB thay đổi'],
+    type:'radio',
+    criteria:[
+      {k:'face', title:'1. Khuôn mặt', opts:[
+        {v:0, l:'Không có biểu hiện gì hoặc không cười'},
+        {v:1, l:'Thỉnh thoảng nhăn mặt, nhíu mày, không tham gia, thờ ơ'},
+        {v:2, l:'Thường xuyên hoặc liên tục nhíu mày, mím chặt miệng hoặc run lẩy bẩy'}
+      ]},
+      {k:'legs', title:'2. Chân', opts:[
+        {v:0, l:'Tư thế bình thường, thoải mái'},
+        {v:1, l:'Bứt rứt, luôn động đậy'},
+        {v:2, l:'Co chân, hay đạp/đá chân'}
+      ]},
+      {k:'activity', title:'3. Hoạt động', opts:[
+        {v:0, l:'Nằm yên, tư thế bình thường, cử động dễ dàng'},
+        {v:1, l:'Nằm không yên, ngó ngoáy, căng thẳng'},
+        {v:2, l:'Co người, uốn cong hoặc co giật'}
+      ]},
+      {k:'cry', title:'4. Khóc', opts:[
+        {v:0, l:'Không khóc (dù thức hay ngủ)'},
+        {v:1, l:'Khóc thút thít, kêu rên rỉ, thỉnh thoảng kêu đau'},
+        {v:2, l:'Khóc to, kêu thét, thường xuyên kêu đau'}
+      ]},
+      {k:'consolability', title:'5. Động viên', opts:[
+        {v:0, l:'Hài lòng, thoải mái'},
+        {v:1, l:'Yên tâm khi được dỗ dành, vỗ về, an ủi hoặc nói chuyện có thể làm trẻ quên đau'},
+        {v:2, l:'Khó dỗ dành hoặc an ủi'}
+      ]}
+    ],
+    eval(total){
+      if(total === 0) return {score:`${total}/10`, label:'Thư giãn và thoải mái', lv:'low', action:'Tiếp tục theo dõi định kỳ.'};
+      if(total <= 3) return {score:`${total}/10`, label:'Khó chịu nhẹ (Đau nhẹ)', lv:'info', action:'Dỗ dành, tạo tư thế thoải mái, theo dõi lại.'};
+      if(total <= 6) return {score:`${total}/10`, label:'Đau vừa', lv:'warn', action:'Thông báo BS đánh giá can thiệp giảm đau (không dùng thuốc/thuốc), đánh giá lại sau can thiệp.'};
+      return {score:`${total}/10`, label:'Khó chịu / Đau dữ dội', lv:'high', action:'Báo BS ngay để xử trí giảm đau tích cực và theo dõi sát.'};
+    }
+  },
+  /* 3. NIPS */
+  {
+    id:'NIPS', group:'pain', groupName:'Nhóm Thang điểm Đánh giá Đau',
+    name:'Thang điểm đánh giá mức độ đau NIPS',
+    sub:'Áp dụng với trẻ sơ sinh (0 – 7 điểm)',
+    timings:['Đánh giá định kỳ','Lúc nhận NB','Sau thủ thuật','Tình trạng NB thay đổi','Trước/sau dùng thuốc giảm đau'],
+    type:'radio',
+    criteria:[
+      {k:'face', title:'1. Vẻ mặt', opts:[
+        {v:0, l:'Cơ mặt thư giãn: Vẻ mặt yên bình, biểu hiện trung tính'},
+        {v:1, l:'Nhăn mặt: Cơ mặt căng chặt, mặt nhăn ở trán, cằm và hàm'}
+      ]},
+      {k:'cry', title:'2. Khóc', opts:[
+        {v:0, l:'Không khóc: Yên lặng, không khóc'},
+        {v:1, l:'Rên rỉ: Rên nhẹ, ngắt quãng'},
+        {v:2, l:'Khóc dữ dội: Thét lớn, chói tai, liên tục (khóc không thành tiếng nếu đặt NKQ, quan sát miệng và cử động mặt)'}
+      ]},
+      {k:'breath', title:'3. Kiểu thở', opts:[
+        {v:0, l:'Thoải mái: Kiểu thở bình thường'},
+        {v:1, l:'Thay đổi kiểu thở: Rút lõm, không đều, nhanh hơn bình thường, nôn khan, có cơn ngừng thở'}
+      ]},
+      {k:'arms', title:'4. Cử động tay', opts:[
+        {v:0, l:'Thoải mái/tự chủ: Không co cứng cơ, có cử động ngẫu nhiên của cánh tay'},
+        {v:1, l:'Co/duỗi: Cánh tay thẳng, căng cứng, co/duỗi nhanh'}
+      ]},
+      {k:'legs', title:'5. Cử động chân', opts:[
+        {v:0, l:'Thoải mái/tự chủ: Không co cứng cơ, chân có cử động ngẫu nhiên'},
+        {v:1, l:'Co/duỗi: Chân thẳng, căng cứng, co/duỗi nhanh'}
+      ]},
+      {k:'state', title:'6. Trạng thái thức tỉnh', opts:[
+        {v:0, l:'Đang ngủ/thức: Yên lặng, yên bình, đang ngủ hoặc thức nhưng ổn định'},
+        {v:1, l:'Kích thích: Tỉnh táo không ngừng cựa quậy và quẫy đạp'}
+      ]}
+    ],
+    eval(total){
+      if(total <= 2) return {score:`${total}/7`, label:'Không đau / Đau nhẹ', lv:'low', action:'Tiếp tục chăm sóc sơ sinh thường quy, ủ ấm, vỗ về.'};
+      if(total <= 4) return {score:`${total}/7`, label:'Đau vừa', lv:'warn', action:'Áp dụng biện pháp giảm đau không dùng thuốc (da kề da, ngậm núm vú/đường theo chỉ định) và báo BS.'};
+      return {score:`${total}/7`, label:'Đau nặng', lv:'high', action:'Báo BS điều trị ngay để đánh giá nguyên nhân và can thiệp giảm đau kịp thời.'};
+    }
+  },
+  /* 4. MORSE */
+  {
+    id:'MORSE', group:'risk', groupName:'Nhóm Thang điểm Nguy cơ và Cảnh báo sớm',
+    name:'Thang điểm đánh giá nguy cơ té ngã (MORSE)',
+    sub:'Đánh giá lúc nhận NB, sau PT/TT, khi tình trạng thay đổi, sau té ngã',
+    timings:['1. Lúc nhận NB','2. Sau phẫu thuật','3. Sau thủ thuật','4. Tình trạng NB thay đổi','5. Sau khi té ngã'],
+    type:'radio',
+    criteria:[
+      {k:'hx', title:'1. Tiền sử: Bị té ngã 3 tháng gần đây', opts:[
+        {v:0, l:'Không bị té ngã trong 3 tháng gần đây'},
+        {v:25, l:'Có tiền sử té ngã trong 3 tháng gần đây'}
+      ]},
+      {k:'aid', title:'2. Phải sử dụng dụng cụ hỗ trợ đi lại', opts:[
+        {v:0, l:'Không dùng / Nằm yên tại giường / Điều dưỡng hỗ trợ'},
+        {v:15, l:'Xe lăn, nạng, người hỗ trợ'},
+        {v:30, l:'Phải vịn vào bàn ghế, bờ tường để đi lại'}
+      ]},
+      {k:'iv', title:'3. Đang truyền TM / Heparin TM', opts:[
+        {v:0, l:'Không'},
+        {v:20, l:'Đang truyền tĩnh mạch / Heparin TM'}
+      ]},
+      {k:'dx', title:'4. Có bệnh lý kèm theo', opts:[
+        {v:0, l:'Không có bệnh lý kèm theo'},
+        {v:15, l:'Có bệnh lý kèm theo (≥ 2 chẩn đoán)'}
+      ]},
+      {k:'gait', title:'5. Tư thế di chuyển', opts:[
+        {v:0, l:'Bình thường / Nằm yên trên giường'},
+        {v:10, l:'Yếu, nằm liệt bất động'},
+        {v:20, l:'Không cân bằng (bước đi loạng choạng, khó giữ thăng bằng)'}
+      ]},
+      {k:'mental', title:'6. Tinh thần', opts:[
+        {v:0, l:'Tỉnh táo, nhận thức đúng khả năng bản thân'},
+        {v:15, l:'Quên, lú lẫn, kích thích, hôn mê'}
+      ]}
+    ],
+    eval(total){
+      if(total === 0) return {score:`${total} điểm`, label:'Không có nguy cơ', lv:'low', action:'Đảm bảo môi trường an toàn cơ bản; đánh giá lại khi tình trạng thay đổi.'};
+      if(total < 25) return {score:`${total} điểm`, label:'Nguy cơ thấp (< 25 điểm)', lv:'info', action:'Hướng dẫn NB/người nhà các biện pháp phòng ngừa té ngã chuẩn.'};
+      if(total <= 44) return {score:`${total} điểm`, label:'Nguy cơ trung bình (25 - 44 điểm)', lv:'warn', action:'Dán nhãn cảnh báo té ngã, nâng thanh chắn giường, khóa bánh xe giường/xe lăn.'};
+      return {score:`${total} điểm`, label:'Nguy cơ cao (≥ 45 điểm)', lv:'high', action:'Thực hiện đầy đủ quy trình phòng ngừa té ngã mức cao, có người nhà/ĐD hỗ trợ khi di chuyển, theo dõi sát.'};
+    }
+  },
+  /* 5. BRADEN */
+  {
+    id:'BRADEN', group:'risk', groupName:'Nhóm Thang điểm Nguy cơ và Cảnh báo sớm',
+    name:'Thang đo BRADEN đánh giá nguy cơ loét',
+    sub:'6 tiêu chí (6 – 23 điểm) kèm ghi nhận phân độ loét nếu có',
+    timings:['Lúc nhận NB','Đánh giá định kỳ','Tình trạng NB thay đổi','Sau phẫu thuật'],
+    type:'braden',
+    criteria:[
+      {k:'sensory', title:'1. Nhận thức cảm giác', opts:[
+        {v:1, l:'Hạn chế hoàn toàn'},{v:2, l:'Rất hạn chế'},{v:3, l:'Hơi hạn chế'},{v:4, l:'Không hạn chế'}
+      ]},
+      {k:'moisture', title:'2. Da ẩm ướt', opts:[
+        {v:1, l:'Luôn luôn'},{v:2, l:'Thường xuyên'},{v:3, l:'Thỉnh thoảng'},{v:4, l:'Hiếm khi ẩm ướt'}
+      ]},
+      {k:'activity', title:'3. Hoạt động thể chất', opts:[
+        {v:1, l:'Nằm liệt giường'},{v:2, l:'Đi bằng xe lăn'},{v:3, l:'Đi lại ít'},{v:4, l:'Đi lại bình thường'}
+      ]},
+      {k:'mobility', title:'4. Vận động', opts:[
+        {v:1, l:'Hoàn toàn bất động'},{v:2, l:'Rất hạn chế'},{v:3, l:'Giới hạn ít'},{v:4, l:'Không giới hạn'}
+      ]},
+      {k:'nutrition', title:'5. Dinh dưỡng', opts:[
+        {v:1, l:'Kém'},{v:2, l:'Trung bình'},{v:3, l:'Khá'},{v:4, l:'Tốt'}
+      ]},
+      {k:'friction', title:'6. Ma sát và trầy xước', opts:[
+        {v:1, l:'Có vấn đề'},{v:2, l:'Có nguy cơ'},{v:3, l:'Không có nguy cơ'}
+      ]}
+    ],
+    eval(total){
+      if(total > 20) return {score:`${total}/23`, label:'Nguy cơ thấp (> 20 điểm)', lv:'low', action:'Duy trì vệ sinh da, khuyến khích vận động và dinh dưỡng hợp lý.'};
+      if(total >= 16) return {score:`${total}/23`, label:'Nguy cơ trung bình (16 - 20 điểm)', lv:'info', action:'Xoay trở NB mỗi 2-3 giờ, giữ da khô sạch, dùng đệm chống loét nếu cần.'};
+      if(total >= 11) return {score:`${total}/23`, label:'Nguy cơ cao (11 - 15 điểm)', lv:'warn', action:'Xoay trở thường xuyên mỗi 2 giờ, đệm hơi/nước chống loét, bảo vệ vùng tỳ đè, tăng cường dinh dưỡng.'};
+      return {score:`${total}/23`, label:'Nguy cơ rất cao (≤ 10 điểm)', lv:'high', action:'Áp dụng phác đồ phòng loét tích cực toàn diện, kiểm tra da mỗi ca trực, hội chẩn dinh dưỡng.'};
+    }
+  },
+  /* 6. NEWS 2 */
+  {
+    id:'NEWS2', group:'risk', groupName:'Nhóm Thang điểm Nguy cơ và Cảnh báo sớm',
+    name:'Điểm dấu hiệu cảnh báo sớm (NEWS 2)',
+    sub:'Tự động tính điểm từ 6 chỉ số sinh tồn (có phân biệt NB COPD và không COPD)',
+    timings:['Theo dõi định kỳ','Lúc nhận NB','Tình trạng NB thay đổi','Sau phẫu thuật / thủ thuật'],
+    type:'news2'
+  },
+  /* 7. GLASGOW */
+  {
+    id:'GCS', group:'risk', groupName:'Nhóm Thang điểm Nguy cơ và Cảnh báo sớm',
+    name:'Thang điểm GLASGOW (GCS)',
+    sub:'Đánh giá tri giác: Mắt (E) + Lời nói (V) + Vận động (M) (3 – 15 điểm)',
+    timings:['Lúc nhận NB','Theo dõi định kỳ','Tình trạng NB thay đổi','Sau chấn thương / phẫu thuật'],
+    type:'radio',
+    criteria:[
+      {k:'eye', title:'1. Đáp ứng MẮT (E)', opts:[
+        {v:4, l:'Mở mắt tự nhiên'},
+        {v:3, l:'Mở mắt khi ra lệnh'},
+        {v:2, l:'Mở mắt khi đau'},
+        {v:1, l:'Không mở mắt'}
+      ]},
+      {k:'verbal', title:'2. Đáp ứng LỜI NÓI (V)', opts:[
+        {v:5, l:'Nói trả lời đúng'},
+        {v:4, l:'Trả lời hạn chế'},
+        {v:3, l:'Trả lời lộn xộn'},
+        {v:2, l:'Không rõ nói gì'},
+        {v:1, l:'Không nói'}
+      ]},
+      {k:'motor', title:'3. Đáp ứng VẬN ĐỘNG (M)', opts:[
+        {v:6, l:'Đáp ứng đúng khi ra lệnh'},
+        {v:5, l:'Đáp ứng đúng khi gây đau'},
+        {v:4, l:'Co chi lại, cử động tự chủ'},
+        {v:3, l:'Co cứng mất vỏ'},
+        {v:2, l:'Duỗi cứng mất não'},
+        {v:1, l:'Nằm yên không đáp ứng'}
+      ]}
+    ],
+    eval(total, vals){
+      const evm = `E${vals.eye||0}V${vals.verbal||0}M${vals.motor||0} (${total}/15)`;
+      if(total === 15) return {score:evm, label:'Bình thường', lv:'low', action:'Tiếp tục theo dõi định kỳ.'};
+      if(total >= 9) return {score:evm, label:'Rối loạn ý thức (9 - 14 điểm)', lv:'warn', action:'Theo dõi sát tri giác, đồng tử và sinh hiệu; thông báo BS điều trị.'};
+      if(total >= 6) return {score:evm, label:'Rối loạn ý thức nặng (6 - 8 điểm)', lv:'high', action:'Báo BS ngay lập tức, chuẩn bị phương tiện bảo vệ đường thở và hồi sức.'};
+      if(total >= 4) return {score:evm, label:'Hôn mê sâu (4 - 5 điểm)', lv:'high', action:'Xử trí cấp cứu khẩn cấp, theo dõi liên tục tại khu vực hồi sức.'};
+      return {score:evm, label:'Hôn mê rất sâu - Đe dọa tính mạng (3 điểm)', lv:'high', action:'Báo động cấp cứu ngay lập tức, hỗ trợ hô hấp tuần hoàn liên tục.'};
+    }
+  },
+  /* 8. PHÙ */
+  {
+    id:'EDEMA', group:'risk', groupName:'Nhóm Thang điểm Nguy cơ và Cảnh báo sớm',
+    name:'Thang điểm đánh giá Phù',
+    sub:'Phân độ phù dựa trên độ sâu vết ấn lõm (mm) và thời gian tồn tại vết lõm',
+    timings:['Lúc nhận NB','Đánh giá định kỳ','Tình trạng NB thay đổi'],
+    type:'edema'
+  },
+  /* 9. VIPSCORE */
+  {
+    id:'VIP', group:'risk', groupName:'Nhóm Thang điểm Nguy cơ và Cảnh báo sớm',
+    name:'Thang đo đánh giá Viêm tĩnh mạch - VIPSCORE',
+    sub:'Đánh giá vị trí đặt Catheter / kim luồn tĩnh mạch ngoại biên (00 – 05)',
+    timings:['Kiểm tra ca trực','Trước/sau truyền dịch','Khi NB than đau vị trí tiêm truyền','Lúc rút kim luồn'],
+    type:'radio',
+    criteria:[
+      {k:'vip', title:'Dấu hiệu tại vị trí đặt Catheter / Kim luồn tĩnh mạch', opts:[
+        {v:0, l:'00 — Vị trí đặt Catheter bình thường'},
+        {v:1, l:'01 — Có Một trong Hai dấu hiệu: Đau nhẹ gần vị trí đặt kim luồn TM HOẶC Đỏ nhạt gần vị trí đặt kim luồn TM'},
+        {v:2, l:'02 — Có Hai trong Ba dấu hiệu: Đau tại vị trí đặt kim luồn, Đỏ, Sưng'},
+        {v:3, l:'03 — Có tất cả Ba dấu hiệu và lan rộng: Đau dọc theo vị trí Catheter, Tấy đỏ, Sưng nề'},
+        {v:4, l:'04 — Có tất cả Bốn dấu hiệu và lan rộng: Ba dấu hiệu mức 3 + Có thể sờ chạm tĩnh mạch nổi cứng'},
+        {v:5, l:'05 — Có tất cả Năm dấu hiệu và lan rộng: Bốn dấu hiệu mức 4 + Sốt'}
+      ]}
+    ],
+    eval(total){
+      const map = {
+        0:{score:'Độ 00', label:'Không có dấu hiệu viêm tĩnh mạch', lv:'low', action:'Tiếp tục THEO DÕI vị trí đặt Catheter.'},
+        1:{score:'Độ 01', label:'Có thể là dấu hiệu khởi đầu của viêm tĩnh mạch', lv:'info', action:'Tiếp tục THEO DÕI sát vị trí đặt Catheter.'},
+        2:{score:'Độ 02', label:'Viêm tĩnh mạch giai đoạn SỚM', lv:'warn', action:'RÚT Catheter ngay và đổi vị trí đặt mới nếu cần.'},
+        3:{score:'Độ 03', label:'Viêm tĩnh mạch giai đoạn TRUNG BÌNH', lv:'high', action:'RÚT Catheter, cân nhắc điều trị và báo BS.'},
+        4:{score:'Độ 04', label:'Viêm tĩnh mạch tiến triển / KHỞI ĐẦU viêm TM huyết khối', lv:'high', action:'RÚT Catheter, cân nhắc điều trị và báo BS.'},
+        5:{score:'Độ 05', label:'Viêm mạch huyết khối tiến triển', lv:'high', action:'RÚT Catheter, điều trị ngay và báo BS khẩn.'}
+      };
+      return map[total] || map[0];
+    }
+  }
+];
+
+/* ==========================================================================
+   STATE & DATA LAYER (Hybrid: Google Apps Script + LocalStorage)
+   ========================================================================== */
+let rows = [];
+let activeGroup = 'all';
+let periodMode = 'month';
+let curScale = null;
+let curState = {}; // holds form selections for open modal
+
+function loadLocal(){
+  try{
+    memRows = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]').map(normalizeRec);
+    return memRows;
+  }catch{ return memRows; }
+}
+function saveLocal(arr){
+  memRows = arr;
+  try{ localStorage.setItem(LOCAL_KEY, JSON.stringify(arr)); }catch{}
+}
+function loadPrefs(){
+  try{
+    memPrefs = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+    return memPrefs;
+  }catch{ return memPrefs; }
+}
+function savePrefs(p){
+  memPrefs = p;
+  try{ localStorage.setItem(PREF_KEY, JSON.stringify(p)); }catch{}
+}
+
+function mapRawRows(data){
+  return (data || []).map(x => normalizeRec({
+    ts: String(x[0]||''), d: String(x[0]||'').slice(0,10),
+    khoa: String(x[1]||''), maNB: String(x[2]||''), tenNB: String(x[3]||''),
+    nguoi: String(x[4]||''), thoiDiem: String(x[5]||''),
+    group: String(x[6]||''), scaleName: String(x[7]||''),
+    scoreText: String(x[8]||''), label: String(x[9]||''),
+    lv: String(x[10]||'info'), action: String(x[11]||''),
+    detail: String(x[12]||''), note: String(x[13]||''),
+    month: String(x[14]||''), quarter: String(x[15]||'')
+  }));
+}
+
+let lastSyncErr = '';
+
+async function fetchRows(refresh){
+  const badge = $('#syncBadge');
+  lastSyncErr = '';
+  if(isGasHost()){
+    badge.textContent = 'Đang tải Google Sheet…';
+    $('#st').textContent = 'Đang tải dữ liệu từ Google Sheet…';
+    google.script.run
+      .withSuccessHandler(j => {
+        rows = mapRawRows(j.data);
+        badge.textContent = '☁ Đã kết nối Google Sheet';
+        $('#st').textContent = `Cập nhật lúc ${new Date(j.updated || Date.now()).toLocaleString('vi-VN')} (${rows.length} lượt).`;
+        populateFilters(); drawReport();
+      })
+      .withFailureHandler(e => {
+        lastSyncErr = (e && e.message) ? e.message : String(e || 'Lỗi không xác định');
+        badge.textContent = '⚠ Lỗi đồng bộ — Dùng Local';
+        rows = loadLocal();
+        $('#st').innerHTML = `<span class="err">Lỗi tải dữ liệu (${esc(lastSyncErr)}). Đang hiển thị ${rows.length} lượt nội bộ.</span>`;
+        populateFilters(); drawReport();
+      })
+      .gasGetRows();
+    return;
+  }
+
+  const apiUrl = getSheetApiUrl();
+  if(!apiUrl){
+    badge.textContent = '⚙ Nội bộ (Nhấn gắn Sheet)';
+    rows = loadLocal();
+    $('#st').textContent = `Đang hiển thị ${rows.length} lượt lưu nội bộ trên thiết bị.`;
+    populateFilters();
+    drawReport();
+    return;
+  }
+  if(apiUrl.includes('docs.google.com/spreadsheets')){
+    lastSyncErr = 'Đang dán nhầm link Google Sheet (/edit). Cần dán link Web App của Apps Script (kết thúc bằng /exec).';
+    badge.textContent = '⚠ Lỗi đồng bộ — Dùng Local';
+    rows = loadLocal();
+    $('#st').innerHTML = `<span class="err">${esc(lastSyncErr)}</span>`;
+    populateFilters(); drawReport();
+    return;
+  }
+  badge.textContent = 'Đang đồng bộ Google Sheet…';
+  $('#st').textContent = 'Đang tải dữ liệu từ máy chủ…';
+  try{
+    const sep = apiUrl.includes('?') ? '&' : '?';
+    const base = apiUrl.includes('api=') ? apiUrl : (apiUrl + sep + 'api=1');
+    const url = base + (refresh ? '&refresh=1' : '');
+    const r = await fetch(url);
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const txt = await r.text();
+    if(txt.trim().startsWith('<')){
+      throw new Error('Link trả về trang HTML thay vì dữ liệu JSON (kiểm tra quyền "Bất kỳ ai" hoặc cập nhật Code.gs bản mới nhất)');
+    }
+    const j = JSON.parse(txt);
+    if(!j.ok) throw new Error(j.error || 'Lỗi dữ liệu');
+    rows = mapRawRows(j.data);
+    badge.textContent = '☁ Đã kết nối Google Sheet';
+    $('#st').textContent = `Cập nhật lúc ${new Date(j.updated || Date.now()).toLocaleString('vi-VN')} (${rows.length} lượt).`;
+  }catch(e){
+    lastSyncErr = (e && e.message) ? e.message : String(e || 'Lỗi kết nối');
+    badge.textContent = '⚠ Lỗi đồng bộ — Dùng Local';
+    rows = loadLocal();
+    $('#st').innerHTML = `<span class="err">Không tải được Google Sheet (${esc(lastSyncErr)}). Đang hiển thị ${rows.length} lượt lưu nội bộ.</span>`;
+  }
+  populateFilters();
+  drawReport();
+}
+
+async function persistRecord(rec){
+  const local = loadLocal();
+  local.unshift(rec);
+  saveLocal(local);
+
+  if(isGasHost()){
+    await new Promise(resolve => {
+      google.script.run
+        .withSuccessHandler(() => { toast('Đã lưu vào Google Sheet!'); resolve(); })
+        .withFailureHandler(e => { toast('Đã lưu trên thiết bị (lỗi Sheet: ' + e.message + ')'); resolve(); })
+        .gasSaveRow(rec);
+    });
+    await fetchRows(true);
+    return;
+  }
+
+  const apiUrl = getSheetApiUrl();
+  if(apiUrl){
+    try{
+      const r = await fetch(apiUrl, {
+        method: 'POST',
+        headers: {'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify(rec)
+      });
+      const j = await r.json();
+      if(!j.ok) throw new Error(j.error || 'Lỗi ghi Sheet');
+      toast('Đã lưu vào Google Sheet và thiết bị!');
+    }catch(e){
+      toast('Đã lưu trên thiết bị (lỗi gửi Sheet: ' + e.message + ')');
+    }
+  } else {
+    toast('Đã lưu kết quả đánh giá trên thiết bị!');
+  }
+  await fetchRows(true);
+}
+
+$('#syncBadge').onclick = () => {
+  if(isGasHost()){
+    if(lastSyncErr) alert('Chi tiết lỗi đồng bộ Google Sheet:\n' + lastSyncErr + '\n\nGợi ý: Kiểm tra đã dán đủ Code.gs bản mới nhất vào Apps Script chưa, và Apps Script phải được mở từ trong Google Sheet.');
+    else toast('Đang chạy trực tiếp trên Google Apps Script và đồng bộ tự động.');
+    return;
+  }
+  const cur = getSheetApiUrl();
+  const hint = lastSyncErr ? ('Lỗi hiện tại: ' + lastSyncErr + '\n\n') : '';
+  const next = prompt(hint + 'Dán đường link Web App Google Apps Script (kết thúc bằng /exec) để đồng bộ giữa các khoa (để trống nếu dùng nội bộ trên máy):', cur);
+  if(next === null) return;
+  const val = next.trim();
+  if(val && val.includes('docs.google.com/spreadsheets')){
+    alert('Bạn đang dán link của bảng tính Google Sheet!\nHãy mở Tiện ích mở rộng -> Apps Script -> Triển khai Ứng dụng web để lấy link có dạng:\nhttps://script.google.com/macros/s/.../exec');
+    return;
+  }
+  try{
+    if(val) localStorage.setItem(API_KEY, val);
+    else localStorage.removeItem(API_KEY);
+  }catch{}
+  fetchRows(true);
+};
+
+/* ==========================================================================
+   TAB NAVIGATION VÀ TAB 1: DANH MỤC THANG ĐIỂM
+   ========================================================================== */
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  $('#a').hidden = b.dataset.t !== 'a';
+  $('#b').hidden = b.dataset.t !== 'b';
+});
+
+function drawCatalog(){
+  const q = $('#q').value.trim().toLowerCase();
+  const filtered = SCALES.filter(s => {
+    const matchG = activeGroup === 'all' || s.group === activeGroup;
+    const matchQ = !q || (s.name + ' ' + s.sub + ' ' + s.id).toLowerCase().includes(q);
+    return matchG && matchQ;
+  });
+
+  const groups = {};
+  filtered.forEach(s => (groups[s.groupName] = groups[s.groupName] || []).push(s));
+  const keys = Object.keys(groups);
+  $('#cat').innerHTML = keys.length ? keys.map(g => `
+    <details open>
+      <summary><span>${esc(g)} <span class="mu">(${groups[g].length})</span></span><span class="mu" style="font-size:12px">▼</span></summary>
+      ${groups[g].map(s => `
+        <div class="it">
+          <div class="it-info">
+            <span class="it-title">${esc(s.name)}</span>
+            <span class="it-sub">${esc(s.sub)}</span>
+          </div>
+          <button data-id="${esc(s.id)}">Chấm điểm</button>
+        </div>
+      `).join('')}
+    </details>
+  `).join('') : '<div class="card mu">Không tìm thấy thang điểm phù hợp.</div>';
+}
+
+$('#q').oninput = drawCatalog;
+$('#oa').onclick = () => document.querySelectorAll('#cat details').forEach(d => d.open = true);
+$('#ca').onclick = () => document.querySelectorAll('#cat details').forEach(d => d.open = false);
+$('#pills').onclick = e => {
+  const p = e.target.closest('.pill');
+  if(!p) return;
+  activeGroup = p.dataset.g;
+  document.querySelectorAll('.pill').forEach(x => x.classList.toggle('on', x === p));
+  drawCatalog();
+};
+$('#cat').onclick = e => {
+  const b = e.target.closest('button[data-id]');
+  if(b) openScale(b.dataset.id);
+};
+
+/* ==========================================================================
+   MODAL CHẤM ĐIỂM TƯƠNG TÁC CHO 9 THANG ĐIỂM
+   ========================================================================== */
+function openScale(id){
+  curScale = SCALES.find(s => s.id === id);
+  if(!curScale) return;
+
+  $('#mt').textContent = curScale.name;
+  $('#msub').textContent = curScale.sub;
+
+  // Populate admin fields with saved preferences
+  const prefs = loadPrefs();
+  $('#fKhoa').innerHTML = DEPARTMENTS.map(k => `<option>${esc(k)}</option>`).join('');
+  if(prefs.khoa && DEPARTMENTS.includes(prefs.khoa)) $('#fKhoa').value = prefs.khoa;
+  $('#fNguoi').value = prefs.nguoi || '';
+  $('#fMaNB').value = '';
+  $('#fTenNB').value = '';
+  $('#fNote').value = '';
+  $('#fThoiDiem').innerHTML = curScale.timings.map(t => `<option>${esc(t)}</option>`).join('');
+
+  // Initialize state per scale type
+  if(curScale.type === 'vas'){
+    curState = { val: 0 };
+  } else if(curScale.type === 'radio' || curScale.type === 'braden'){
+    curState = { vals: {}, ulcerGrade: 'Không có loét', ulcerSites: [] };
+    curScale.criteria.forEach(c => {
+      // Mặc định chọn mức đầu (hoặc không bắt buộc, chọn sẵn mức an toàn/cao nhất tùy thang -> để trống giúp tránh chấm nhầm!)
+      curState.vals[c.k] = null;
+    });
+  } else if(curScale.type === 'news2'){
+    curState = {
+      copd: false, o2: 0,
+      rr: '', spo2: '', sbp: '', hr: '', temp: '',
+      manual: { rr:null, spo2:null, sbp:null, hr:null, temp:null }
+    };
+  } else if(curScale.type === 'edema'){
+    curState = { grade: null, sites: [] };
+  }
+
+  renderScaleBody();
+  updateResult();
+  $('#md').hidden = false;
+}
+
+$('#mc').onclick = () => { $('#md').hidden = true; };
+
+function renderScaleBody(){
+  const host = $('#formBody');
+  if(curScale.type === 'vas'){
+    const faces = ['😊','🙂','🙂','😐','😐','😕','😟','😣','😖','😭','😫'];
+    host.innerHTML = `
+      <div class="card">
+        <h2>Chọn điểm mức độ đau VAS (0 – 10)</h2>
+        <div class="vas-box">
+          <div class="vas-faces">
+            ${faces.map((fc,i) => `
+              <button type="button" class="vas-btn ${curState.val===i?'sel':''}" data-v="${i}">
+                <span>${fc}</span>${i}
+              </button>
+            `).join('')}
+          </div>
+          <input type="range" id="vasRange" min="0" max="10" step="1" value="${curState.val}">
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-top:4px">
+            <span>0: Không đau</span>
+            <span>1–3: Đau nhẹ</span>
+            <span>4–6: Đau vừa</span>
+            <span>7–10: Đau nặng / Không chịu được</span>
+          </div>
+        </div>
+      </div>`;
+    host.querySelectorAll('.vas-btn').forEach(b => b.onclick = () => {
+      curState.val = Number(b.dataset.v);
+      renderScaleBody();
+      updateResult();
+    });
+    $('#vasRange').oninput = e => {
+      curState.val = Number(e.target.value);
+      renderScaleBody();
+      updateResult();
+    };
+    return;
+  }
+
+  if(curScale.type === 'radio' || curScale.type === 'braden'){
+    let html = `<div class="card"><h2>Tiêu chí đánh giá</h2>`;
+    html += curScale.criteria.map(c => `
+      <div class="crit">
+        <div class="crit-t"><span>${esc(c.title)}</span><span class="mu" style="font-size:12px">${curState.vals[c.k]==null?'Chưa chọn':curState.vals[c.k]+' điểm'}</span></div>
+        <div class="opts">
+          ${c.opts.map(o => `
+            <label class="opt ${curState.vals[c.k]===o.v?'sel':''}" data-k="${c.k}" data-v="${o.v}">
+              <input type="radio" name="cr_${c.k}" value="${o.v}" ${curState.vals[c.k]===o.v?'checked':''}>
+              <span>${esc(o.l)}</span>
+              <span class="opt-pt">${o.v}đ</span>
+            </label>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+    html += `</div>`;
+
+    if(curScale.type === 'braden'){
+      const grades = ['Không có loét','Độ 1 (Đỏ da không mất khi ấn)','Độ 2 (Mất lớp thượng bì/trung bì)','Độ 3 (Mất toàn bộ lớp da tới mô mỡ)','Độ 4 (Sâu tới cơ, xương, gân)'];
+      const sites = ['Xương cùng cụt','Gót chân','Mắt cá chân','Khớp hông (mấu chuyển)','Bả vai','Khuỷu tay','Vùng chẩm'];
+      html += `
+        <div class="card">
+          <h2>Ghi nhận tình trạng loét hiện có (nếu có)</h2>
+          <div class="grid2">
+            <div class="fld">
+              <label>Phân độ loét hiện tại</label>
+              <select id="brGrade">${grades.map(g=>`<option ${curState.ulcerGrade===g?'selected':''}>${esc(g)}</option>`).join('')}</select>
+            </div>
+            <div class="fld">
+              <label>Vị trí có nguy cơ / đang loét</label>
+              <div class="chk-grid">
+                ${sites.map(st => `<label class="chk-chip"><input type="checkbox" class="br-site" value="${esc(st)}" ${curState.ulcerSites.includes(st)?'checked':''}>${esc(st)}</label>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    host.innerHTML = html;
+    host.querySelectorAll('.opt').forEach(lbl => lbl.onclick = e => {
+      e.preventDefault();
+      curState.vals[lbl.dataset.k] = Number(lbl.dataset.v);
+      renderScaleBody();
+      updateResult();
+    });
+    if(curScale.type === 'braden'){
+      $('#brGrade').onchange = e => { curState.ulcerGrade = e.target.value; updateResult(); };
+      host.querySelectorAll('.br-site').forEach(cb => cb.onchange = () => {
+        curState.ulcerSites = [...host.querySelectorAll('.br-site:checked')].map(x => x.value);
+        updateResult();
+      });
+    }
+    return;
+  }
+
+  if(curScale.type === 'edema'){
+    const grades = [
+      {g:0, t:'Độ 0 — Không phù', d:'Không có vết lõm khi ấn'},
+      {g:1, t:'Độ 1 (1+) — Nhẹ', d:'Ấn lõm < 2 mm, biến mất ngay lập tức'},
+      {g:2, t:'Độ 2 (2+) — Trung bình', d:'Ấn lõm 2 - 4 mm, tồn tại 10 - 15 giây'},
+      {g:3, t:'Độ 3 (3+) — Nặng', d:'Ấn lõm 4 - 6 mm, tồn tại > 1 phút'},
+      {g:4, t:'Độ 4 (4+) — Rất nặng', d:'Ấn lõm 6 - 8 mm, tồn tại 2 - 5 phút'}
+    ];
+    const sites = ['Bọng mắt','Tay','Cánh tay','Bàn chân','Mắt cá chân','Cẳng chân','Toàn thân'];
+    host.innerHTML = `
+      <div class="card">
+        <h2>Chọn vị trí phù và mức độ ấn lõm</h2>
+        <div class="crit">
+          <div class="crit-t"><span>1. Vị trí phù</span></div>
+          <div class="chk-grid">
+            ${sites.map(st => `<label class="chk-chip"><input type="checkbox" class="ed-site" value="${esc(st)}" ${curState.sites.includes(st)?'checked':''}>${esc(st)}</label>`).join('')}
+          </div>
+        </div>
+        <div class="crit">
+          <div class="crit-t"><span>2. Phân độ phù (theo độ sâu vết lõm và thời gian hồi phục)</span></div>
+          <div class="opts">
+            ${grades.map(x => `
+              <label class="opt ${curState.grade===x.g?'sel':''}" data-g="${x.g}">
+                <input type="radio" name="ed_g" ${curState.grade===x.g?'checked':''}>
+                <div><b>${esc(x.t)}</b><div class="mu" style="font-size:12.5px">${esc(x.d)}</div></div>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      </div>`;
+    host.querySelectorAll('.ed-site').forEach(cb => cb.onchange = () => {
+      curState.sites = [...host.querySelectorAll('.ed-site:checked')].map(x => x.value);
+      updateResult();
+    });
+    host.querySelectorAll('.opt').forEach(lbl => lbl.onclick = e => {
+      e.preventDefault();
+      curState.grade = Number(lbl.dataset.g);
+      renderScaleBody();
+      updateResult();
+    });
+    return;
+  }
+
+  if(curScale.type === 'news2'){
+    const sc = calcNews2();
+    host.innerHTML = `
+      <div class="card">
+        <h2>Cấu hình thở Oxy và Nhóm bệnh nhân</h2>
+        <div class="grid2">
+          <div class="fld">
+            <label>Tình trạng hô hấp (Thang SpO2)</label>
+            <div class="opts">
+              <label class="opt ${!curState.copd?'sel':''}" id="optNoCopd"><input type="radio" ${!curState.copd?'checked':''}><span>NB Không COPD</span></label>
+              <label class="opt ${curState.copd?'sel':''}" id="optCopd"><input type="radio" ${curState.copd?'checked':''}><span>NB Có COPD</span></label>
+            </div>
+          </div>
+          <div class="fld">
+            <label>NB có đang thở Oxy không?</label>
+            <div class="opts">
+              <label class="opt ${curState.o2===0?'sel':''}" id="optAir"><input type="radio" ${curState.o2===0?'checked':''}><span>Không (Khí trời)</span><span class="opt-pt">0đ</span></label>
+              <label class="opt ${curState.o2===2?'sel':''}" id="optO2"><input type="radio" ${curState.o2===2?'checked':''}><span>Có thở Oxy</span><span class="opt-pt">2đ</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Nhập chỉ số sinh tồn (hệ thống tự chấm điểm NEWS 2)</h2>
+        <div class="news-grid">
+          <div class="news-item">
+            <div class="news-item-hd"><span>Nhịp thở (lần/phút)</span><span class="tag ${sc.rr==null?'':'lv-'+(sc.rr>=3?'high':sc.rr>0?'warn':'low')}">${sc.rr==null?'—':sc.rr+' đ'}</span></div>
+            <input type="number" inputmode="numeric" step="1" id="n_rr" placeholder="VD: 18" value="${esc(curState.rr)}">
+            <div class="news-hint">≤8: 3đ | 9-11: 1đ | 12-20: 0đ | 21-24: 2đ | ≥25: 3đ</div>
+          </div>
+          <div class="news-item">
+            <div class="news-item-hd"><span>SpO2 (%) ${curState.copd?'[COPD]':'[Không COPD]'}</span><span class="tag ${sc.spo2==null?'':'lv-'+(sc.spo2>=3?'high':sc.spo2>0?'warn':'low')}">${sc.spo2==null?'—':sc.spo2+' đ'}</span></div>
+            <input type="number" inputmode="numeric" step="1" id="n_spo2" placeholder="VD: 96" value="${esc(curState.spo2)}">
+            <div class="news-hint">${curState.copd
+              ? (curState.o2===2 ? 'Có Oxy: ≤83(3) | 84-85(2) | 86-87(1) | 88-92(0) | 93-94(1) | 95-96(2) | ≥97(3)' : 'Khí trời: ≤83(3) | 84-85(2) | 86-87(1) | ≥88(0)')
+              : '≤91: 3đ | 92-93: 2đ | 94-95: 1đ | ≥96: 0đ'}</div>
+          </div>
+          <div class="news-item">
+            <div class="news-item-hd"><span>HA tâm thu (mmHg)</span><span class="tag ${sc.sbp==null?'':'lv-'+(sc.sbp>=3?'high':sc.sbp>0?'warn':'low')}">${sc.sbp==null?'—':sc.sbp+' đ'}</span></div>
+            <input type="number" inputmode="numeric" step="1" id="n_sbp" placeholder="VD: 120" value="${esc(curState.sbp)}">
+            <div class="news-hint">≤90: 3đ | 91-100: 2đ | 101-110: 1đ | 111-219: 0đ | ≥220: 3đ</div>
+          </div>
+          <div class="news-item">
+            <div class="news-item-hd"><span>Mạch (lần/phút)</span><span class="tag ${sc.hr==null?'':'lv-'+(sc.hr>=3?'high':sc.hr>0?'warn':'low')}">${sc.hr==null?'—':sc.hr+' đ'}</span></div>
+            <input type="number" inputmode="numeric" step="1" id="n_hr" placeholder="VD: 80" value="${esc(curState.hr)}">
+            <div class="news-hint">≤40: 3đ | 41-50: 1đ | 51-90: 0đ | 91-110: 1đ | 111-130: 2đ | ≥131: 3đ</div>
+          </div>
+          <div class="news-item">
+            <div class="news-item-hd"><span>Nhiệt độ (°C)</span><span class="tag ${sc.temp==null?'':'lv-'+(sc.temp>=3?'high':sc.temp>0?'warn':'low')}">${sc.temp==null?'—':sc.temp+' đ'}</span></div>
+            <input type="number" inputmode="decimal" step="0.1" id="n_temp" placeholder="VD: 37.0" value="${esc(curState.temp)}">
+            <div class="news-hint">≤35: 3đ | 35.1-36.0: 1đ | 36.1-38.0: 0đ | 38.1-39.0: 1đ | >39.0: 2đ</div>
+          </div>
+        </div>
+      </div>`;
+    $('#optNoCopd').onclick = () => { curState.copd = false; renderScaleBody(); updateResult(); };
+    $('#optCopd').onclick = () => { curState.copd = true; renderScaleBody(); updateResult(); };
+    $('#optAir').onclick = () => { curState.o2 = 0; renderScaleBody(); updateResult(); };
+    $('#optO2').onclick = () => { curState.o2 = 2; renderScaleBody(); updateResult(); };
+    [['#n_rr','rr'],['#n_spo2','spo2'],['#n_sbp','sbp'],['#n_hr','hr'],['#n_temp','temp']].forEach(([sel,key]) => {
+      $(sel).oninput = e => {
+        curState[key] = e.target.value;
+        // Cập nhật badge điểm tại chỗ không làm mất focus input
+        const scNow = calcNews2();
+        const badge = $(sel).previousElementSibling.querySelector('.tag');
+        const val = scNow[key];
+        badge.textContent = val == null ? '—' : val + ' đ';
+        badge.className = 'tag ' + (val == null ? '' : 'lv-' + (val >= 3 ? 'high' : val > 0 ? 'warn' : 'low'));
+        updateResult();
+      };
+    });
+  }
+}
+
+function calcNews2(){
+  const n = v => v === '' || v == null ? null : Number(v);
+  const rrV = n(curState.rr), spV = n(curState.spo2), sbpV = n(curState.sbp), hrV = n(curState.hr), tV = n(curState.temp);
+
+  const rr = rrV == null ? null : (rrV <= 8 ? 3 : rrV <= 11 ? 1 : rrV <= 20 ? 0 : rrV <= 24 ? 2 : 3);
+  let spo2 = null;
+  if(spV != null){
+    if(!curState.copd){
+      spo2 = spV <= 91 ? 3 : spV <= 93 ? 2 : spV <= 95 ? 1 : 0;
+    } else {
+      if(spV <= 83) spo2 = 3;
+      else if(spV <= 85) spo2 = 2;
+      else if(spV <= 87) spo2 = 1;
+      else if(spV <= 92) spo2 = 0;
+      else if(curState.o2 === 0) spo2 = 0; // >=93 thở khí trời -> 0đ
+      else if(spV <= 94) spo2 = 1;
+      else if(spV <= 96) spo2 = 2;
+      else spo2 = 3;
+    }
+  }
+  const sbp = sbpV == null ? null : (sbpV <= 90 ? 3 : sbpV <= 100 ? 2 : sbpV <= 110 ? 1 : sbpV <= 219 ? 0 : 3);
+  const hr = hrV == null ? null : (hrV <= 40 ? 3 : hrV <= 50 ? 1 : hrV <= 90 ? 0 : hrV <= 110 ? 1 : hrV <= 130 ? 2 : 3);
+  const temp = tV == null ? null : (tV <= 35 ? 3 : tV <= 36.0 ? 1 : tV <= 38.0 ? 0 : tV <= 39.0 ? 1 : 2);
+  return { rr, spo2, o2: curState.o2, sbp, hr, temp };
+}
+
+function evaluateCurrent(){
+  if(!curScale) return { ready:false };
+
+  if(curScale.type === 'vas'){
+    const v = curState.val;
+    let label = 'Không đau', lv = 'low', action = 'Tiếp tục theo dõi định kỳ.';
+    if(v >= 1 && v <= 3){ label = 'Đau nhẹ'; lv = 'info'; action = 'Theo dõi, hỗ trợ tư thế thoải mái, đánh giá lại định kỳ.'; }
+    else if(v >= 4 && v <= 6){ label = 'Đau vừa'; lv = 'warn'; action = 'Thông báo BS điều trị cân nhắc giảm đau, đánh giá lại sau can thiệp.'; }
+    else if(v >= 7){ label = 'Đau nặng'; lv = 'high'; action = 'Báo BS ngay để xử trí giảm đau kịp thời và theo dõi sát.'; }
+    return { ready:true, score:`${v}/10`, label, lv, action, detail:`VAS = ${v}/10 (${label})` };
+  }
+
+  if(curScale.type === 'radio' || curScale.type === 'braden'){
+    const missing = curScale.criteria.filter(c => curState.vals[c.k] == null);
+    if(missing.length) return { ready:false, msg:`Còn ${missing.length} tiêu chí chưa chọn` };
+    const total = curScale.criteria.reduce((s,c) => s + Number(curState.vals[c.k]), 0);
+    const res = curScale.eval(total, curState.vals);
+    const detParts = curScale.criteria.map(c => {
+      const chosen = c.opts.find(o => o.v === curState.vals[c.k]);
+      return `${c.title}: ${chosen ? chosen.l : ''} (${curState.vals[c.k]}đ)`;
+    });
+    if(curScale.type === 'braden'){
+      detParts.push(`Loét hiện tại: ${curState.ulcerGrade}`);
+      if(curState.ulcerSites.length) detParts.push(`Vị trí: ${curState.ulcerSites.join(', ')}`);
+    }
+    return { ready:true, ...res, detail: detParts.join(' | ') };
+  }
+
+  if(curScale.type === 'edema'){
+    if(curState.grade == null) return { ready:false, msg:'Chưa chọn phân độ phù' };
+    const map = {
+      0:{score:'Độ 0', label:'Không phù', lv:'low', action:'Tiếp tục theo dõi bình thường.'},
+      1:{score:'Độ 1 (1+)', label:'Phù nhẹ (<2mm, mất ngay)', lv:'info', action:'Theo dõi cân nặng, lượng dịch xuất nhập và diễn tiến phù.'},
+      2:{score:'Độ 2 (2+)', label:'Phù vừa (2-4mm, 10-15 giây)', lv:'warn', action:'Theo dõi dịch xuất nhập, báo BS khi phù tăng.'},
+      3:{score:'Độ 3 (3+)', label:'Phù nặng (4-6mm, >1 phút)', lv:'high', action:'Thông báo BS điều trị, theo dõi sát bilan dịch và da vùng phù.'},
+      4:{score:'Độ 4 (4+)', label:'Phù rất nặng (6-8mm, 2-5 phút)', lv:'high', action:'Báo BS ngay, chăm sóc bảo vệ da tránh loét tỳ đè, theo dõi sát.'}
+    };
+    const res = map[curState.grade];
+    const vitri = curState.sites.length ? curState.sites.join(', ') : 'Chưa ghi nhận vị trí cụ thể';
+    return { ready:true, ...res, detail:`Vị trí: ${vitri} | Phân độ: ${res.score} - ${res.label}` };
+  }
+
+  if(curScale.type === 'news2'){
+    const sc = calcNews2();
+    const vals = [sc.rr, sc.spo2, sc.sbp, sc.hr, sc.temp];
+    const missing = vals.filter(x => x == null).length;
+    if(missing) return { ready:false, msg:`Còn ${missing} chỉ số sinh tồn chưa nhập` };
+    const total = vals.reduce((a,b) => a + b, 0) + sc.o2;
+    const any3 = vals.some(x => x === 3);
+    let label = '', lv = 'low', action = '';
+    if(total === 0){
+      label = '0 điểm (Ổn định)'; lv = 'low';
+      action = 'Tần suất theo dõi: Tối thiểu 12 giờ. Tiếp tục theo dõi.';
+    } else if(total >= 7){
+      label = `${total} điểm — Ngưỡng đáp ứng KHẨN CẤP (≥7)`; lv = 'high';
+      action = 'Theo dõi liên tục các chỉ số sinh tồn. ĐD ngay lập tức thông báo BS; Cần hỗ trợ đội ngũ cấp cứu; Cân nhắc chuyển phòng cấp cứu.';
+    } else if(total >= 5){
+      label = `${total} điểm — Ngưỡng đáp ứng KHẨN CẤP (≥5)`; lv = 'high';
+      action = 'Theo dõi tối thiểu mỗi giờ. ĐD ngay lập tức thông báo BS; Chuyển NB vào khu vực có thiết bị theo dõi.';
+    } else if(any3){
+      label = `${total} điểm — Có thông số đạt 3 điểm`; lv = 'warn';
+      action = 'Theo dõi tối thiểu mỗi giờ. ĐD trực thông báo BS điều trị để đánh giá và giải quyết can thiệp.';
+    } else {
+      label = `${total} điểm (1 - 4 điểm)`; lv = 'info';
+      action = 'Theo dõi tối thiểu mỗi 4 - 6 giờ. ĐD trực đánh giá NB.';
+    }
+    const detail = `Nhịp thở=${curState.rr}(${sc.rr}đ) | SpO2=${curState.spo2}% ${curState.copd?'[COPD]':'[NoCOPD]'}(${sc.spo2}đ) | Oxy:${curState.o2?'Có(2đ)':'Không(0đ)'} | HATT=${curState.sbp}(${sc.sbp}đ) | Mạch=${curState.hr}(${sc.hr}đ) | Nhiệt=${curState.temp}°C(${sc.temp}đ)`;
+    return { ready:true, score:`${total} điểm`, label, lv, action, detail };
+  }
+}
+
+function updateResult(){
+  const ev = evaluateCurrent();
+  const box = $('#resPreview');
+  if(!ev.ready){
+    box.innerHTML = `<div class="res-box"><span class="mu">⏳ ${esc(ev.msg || 'Vui lòng hoàn thành các tiêu chí đánh giá')}</span></div>`;
+    $('#btnSave').disabled = true;
+    $('#btnCopy').disabled = true;
+    return;
+  }
+  $('#btnSave').disabled = false;
+  $('#btnCopy').disabled = false;
+  box.innerHTML = `
+    <div class="res-box lv-${ev.lv}">
+      <div>
+        <div class="res-score">${esc(ev.score)} — ${esc(ev.label)}</div>
+        <div class="res-act"><b>Xử trí / Theo dõi:</b> ${esc(ev.action)}</div>
+      </div>
+    </div>`;
+}
+
+function buildSummaryText(ev){
+  const khoa = $('#fKhoa').value;
+  const nb = `${$('#fTenNB').value.trim()} (${$('#fMaNB').value.trim()})`;
+  const td = $('#fThoiDiem').value;
+  const note = $('#fNote').value.trim();
+  return `[${curScale.id}] ${curScale.name} | NB: ${nb} | Khoa: ${khoa} | Thời điểm: ${td} | Kết quả: ${ev.score} - ${ev.label} | Xử trí: ${ev.action}${note ? ' | Ghi chú: ' + note : ''}`;
+}
+
+$('#btnCopy').onclick = async () => {
+  const ev = evaluateCurrent();
+  if(!ev.ready) return;
+  const txt = buildSummaryText(ev);
+  try{
+    await navigator.clipboard.writeText(txt);
+    toast('Đã copy tóm tắt để dán vào HSBA!');
+  }catch{
+    prompt('Copy nội dung sau để dán vào HSBA:', txt);
+  }
+};
+
+$('#btnSave').onclick = async () => {
+  const ev = evaluateCurrent();
+  if(!ev.ready) return;
+  const khoa = $('#fKhoa').value.trim();
+  const maNB = $('#fMaNB').value.trim();
+  const tenNB = $('#fTenNB').value.trim();
+  const nguoi = $('#fNguoi').value.trim();
+  if(!maNB || !tenNB || !nguoi){
+    alert('Vui lòng nhập đầy đủ: Mã NB, Họ tên NB và Người đánh giá.');
+    return;
+  }
+  savePrefs({ khoa, nguoi });
+  const tsNow = nowIso();
+  const dNow = tsNow.slice(0, 10);
+  const rec = {
+    ts: tsNow,
+    d: dNow,
+    month: getMonthStr(dNow),
+    quarter: getQuarterStr(dNow),
+    khoa, maNB, tenNB, nguoi,
+    thoiDiem: $('#fThoiDiem').value,
+    group: curScale.group,
+    scaleName: curScale.name,
+    scoreText: ev.score,
+    label: ev.label,
+    lv: ev.lv,
+    action: ev.action,
+    detail: ev.detail,
+    note: $('#fNote').value.trim()
+  };
+  $('#btnSave').disabled = true;
+  await persistRecord(rec);
+  $('#md').hidden = true;
+};
+
+/* ==========================================================================
+   TAB 2: BÁO CÁO VÀ PHÂN TÍCH (GIỐNG CỔNG GIÁM SÁT QTKT)
+   ========================================================================== */
+function fillSelect(sel, arr, allLabel){
+  const cur = sel.value;
+  sel.innerHTML = `<option value="">${allLabel}</option>` + arr.map(x => `<option>${esc(x)}</option>`).join('');
+  sel.value = arr.includes(cur) ? cur : '';
+}
+
+function populateFilters(){
+  const years = [...new Set([nowIso().slice(0, 4), ...rows.map(r => r.d.slice(0, 4)).filter(Boolean)])].sort().reverse();
+  fillSelect($('#fy'), years, 'Tất cả năm');
+  fillSelect($('#fk'), [...new Set(rows.map(r => r.khoa).filter(Boolean))].sort(), 'Tất cả khoa');
+  fillSelect($('#fq'), [...new Set(rows.map(r => r.scaleName).filter(Boolean))].sort(), 'Tất cả thang điểm');
+}
+
+function filteredRows(){
+  const fy = $('#fy').value, fqu = $('#fqu').value, fm = $('#fm').value;
+  const df = $('#df').value, dt = $('#dt').value, fk = $('#fk').value, fq = $('#fq').value, fl = $('#fl').value;
+  const fs = $('#fs').value.trim().toLowerCase();
+  return rows.filter(r =>
+    (!fy || r.d.slice(0, 4) === fy) &&
+    (!fqu || String(getQuarterNum(r.d)) === fqu) &&
+    (!fm || r.d.slice(5, 7) === fm) &&
+    (!df || r.d >= df) &&
+    (!dt || r.d <= dt) &&
+    (!fk || r.khoa === fk) &&
+    (!fq || r.scaleName === fq) &&
+    (!fl || r.lv === fl) &&
+    (!fs || (r.maNB + ' ' + r.tenNB + ' ' + r.nguoi).toLowerCase().includes(fs))
+  );
+}
+
+function formatPeriodLabel(key, mode){
+  if(!key) return 'Không rõ';
+  if(mode === 'month'){
+    const [y, m] = key.split('-');
+    return `Tháng ${m}/${y}`;
+  }
+  return key;
+}
+
+function drawPeriodSummary(baseRows){
+  // Nhóm trên tập dữ liệu đã lọc theo khoa/thang/mức độ (hoặc toàn bộ nếu chưa lọc ngày)
+  const map = {};
+  baseRows.forEach(x => {
+    const key = periodMode === 'month' ? (x.month || getMonthStr(x.d)) : (x.quarter || getQuarterStr(x.d));
+    if(!key) return;
+    if(!map[key]) map[key] = { key, total:0, low:0, warn:0, high:0, khoas:new Set() };
+    const p = map[key];
+    p.total++;
+    if(x.lv === 'high') p.high++;
+    else if(x.lv === 'warn') p.warn++;
+    else p.low++;
+    if(x.khoa) p.khoas.add(x.khoa);
+  });
+
+  const list = Object.values(map).sort((a, b) => {
+    if(periodMode === 'month') return b.key.localeCompare(a.key);
+    const pa = a.key.match(/Quý (\d)\/(\d{4})/), pb = b.key.match(/Quý (\d)\/(\d{4})/);
+    if(pa && pb) return (pb[2] + pb[1]).localeCompare(pa[2] + pa[1]);
+    return b.key.localeCompare(a.key);
+  });
+
+  $('#tp').innerHTML = list.length ? list.map(p => `
+    <tr>
+      <td><b>${esc(formatPeriodLabel(p.key, periodMode))}</b></td>
+      <td><b>${p.total}</b></td>
+      <td><span class="tag lv-low">${p.low}</span></td>
+      <td><span class="tag lv-warn">${p.warn}</span></td>
+      <td><span class="tag lv-high">${p.high}</span></td>
+      <td>${p.khoas.size} khoa</td>
+      <td style="white-space:nowrap">
+        <button type="button" class="g sm" data-pf="${esc(p.key)}">Lọc kỳ này</button>
+        <button type="button" class="g sm" data-px="${esc(p.key)}">⬇ Xuất CSV</button>
+      </td>
+    </tr>
+  `).join('') : '<tr><td colspan="7" class="mu">Chưa có dữ liệu theo kỳ.</td></tr>';
+
+  $('#tp').onclick = e => {
+    const bf = e.target.closest('button[data-pf]');
+    const bx = e.target.closest('button[data-px]');
+    if(bf){
+      const k = bf.dataset.pf;
+      $('#df').value = ''; $('#dt').value = '';
+      if(periodMode === 'month'){
+        const [y, m] = k.split('-');
+        $('#fy').value = y; $('#fm').value = m; $('#fqu').value = '';
+      } else {
+        const m = k.match(/Quý (\d)\/(\d{4})/);
+        if(m){ $('#fy').value = m[2]; $('#fqu').value = m[1]; $('#fm').value = ''; }
+      }
+      drawReport();
+      return;
+    }
+    if(bx){
+      const k = bx.dataset.px;
+      const sub = baseRows.filter(x => (periodMode === 'month' ? x.month : x.quarter) === k);
+      exportSummaryCsv(sub, `Bao_cao_${k.replace(/[\/\s]+/g,'_')}`);
+    }
+  };
+}
+
+function drawReport(){
+  const r = filteredRows();
+  const highCount = r.filter(x => x.lv === 'high').length;
+  const warnCount = r.filter(x => x.lv === 'warn').length;
+  const ks = [...new Set(r.map(x => x.khoa).filter(Boolean))];
+  const nbs = new Set(r.map(x => x.maNB || x.tenNB).filter(Boolean)).size;
+
+  $('#kp').innerHTML = [
+    ['Tổng lượt đánh giá', r.length, ''],
+    ['Cảnh báo Nặng / Cao', highCount, 'color:var(--r)'],
+    ['Cảnh báo Trung bình / Vừa', warnCount, 'color:var(--a)'],
+    ['Số khoa / Số NB', `${ks.length} / ${nbs}`, '']
+  ].map(x => `<div class="card"><b style="${x[2]}">${x[1]}</b><span class="mu">${x[0]}</span></div>`).join('');
+
+  // Tổng hợp theo Tháng / Quý (trên toàn bộ rows hoặc theo khoa/thang đang chọn)
+  const fk = $('#fk').value, fq = $('#fq').value;
+  const baseForPeriod = rows.filter(x => (!fk || x.khoa === fk) && (!fq || x.scaleName === fq));
+  drawPeriodSummary(baseForPeriod);
+
+  // Biểu đồ theo khoa
+  const maxK = Math.max(1, ...ks.map(k => r.filter(x => x.khoa === k).length));
+  $('#bk').innerHTML = ks.map(k => {
+    const sub = r.filter(x => x.khoa === k);
+    const hi = sub.filter(x => x.lv === 'high').length;
+    const pct = (sub.length / maxK) * 100;
+    return `<div class="br">
+      <span title="${esc(k)}">${esc(k)}</span>
+      <div><i style="width:${pct}%;background:${hi?'var(--a)':'var(--pr)'}"></i></div>
+      <b>${sub.length} (${hi} cao)</b>
+    </div>`;
+  }).join('') || '<span class="mu">Chưa có dữ liệu.</span>';
+
+  // Biểu đồ theo thang điểm
+  const scNames = [...new Set(r.map(x => x.scaleName))];
+  const maxS = Math.max(1, ...scNames.map(s => r.filter(x => x.scaleName === s).length));
+  $('#bs').innerHTML = scNames.map(s => {
+    const cnt = r.filter(x => x.scaleName === s).length;
+    return `<div class="br">
+      <span title="${esc(s)}">${esc(s)}</span>
+      <div><i style="width:${(cnt/maxS)*100}%;background:var(--b)"></i></div>
+      <b>${cnt} lượt</b>
+    </div>`;
+  }).join('') || '<span class="mu">Chưa có dữ liệu.</span>';
+
+  // Bảng lịch sử
+  $('#tb').innerHTML = r.slice(0, 300).map((x, idx) => `
+    <tr class="click" data-idx="${idx}">
+      <td>${fd(x.d)} ${esc(x.ts.slice(11,16))}</td>
+      <td><b>${esc(x.month)}</b><div class="mu" style="font-size:12px">${esc(x.quarter)}</div></td>
+      <td>${esc(x.khoa)}</td>
+      <td><b>${esc(x.tenNB)}</b><div class="mu" style="font-size:12px">${esc(x.maNB)}</div></td>
+      <td>${esc(x.nguoi)}</td>
+      <td>${esc(x.scaleName)}<div class="mu" style="font-size:12px">${esc(x.thoiDiem)}</div></td>
+      <td><b>${esc(x.scoreText)}</b></td>
+      <td><span class="tag lv-${esc(x.lv)}">${esc(x.label)}</span></td>
+    </tr>
+  `).join('') || '<tr><td colspan="8" class="mu">Không có dữ liệu phù hợp bộ lọc.</td></tr>';
+
+  // Click xem chi tiết
+  $('#tb').onclick = e => {
+    const tr = e.target.closest('tr[data-idx]');
+    if(!tr) return;
+    const item = r[Number(tr.dataset.idx)];
+    if(!item) return;
+    $('#detTitle').textContent = item.scaleName;
+    $('#detBody').innerHTML = `
+      <div class="card">
+        <div class="res-box lv-${esc(item.lv)}" style="margin-bottom:12px">
+          <div>
+            <div class="res-score">${esc(item.scoreText)} — ${esc(item.label)}</div>
+            <div class="res-act"><b>Khuyến cáo xử trí:</b> ${esc(item.action)}</div>
+          </div>
+        </div>
+        <p><b>Thời gian:</b> ${fd(item.d)} ${esc(item.ts.slice(11,16))} — <b>Kỳ:</b> ${esc(item.month)} (${esc(item.quarter)})</p>
+        <p><b>Thời điểm đánh giá:</b> ${esc(item.thoiDiem)}</p>
+        <p><b>Khoa / Đơn vị:</b> ${esc(item.khoa)}</p>
+        <p><b>Người bệnh:</b> ${esc(item.tenNB)} — Mã NB: ${esc(item.maNB)}</p>
+        <p><b>Người đánh giá:</b> ${esc(item.nguoi)}</p>
+        <p><b>Chi tiết tiêu chí:</b><br>${esc(item.detail)}</p>
+        ${item.note ? `<p><b>Ghi chú xử trí:</b> ${esc(item.note)}</p>` : ''}
+      </div>`;
+    $('#det').hidden = false;
+  };
+}
+
+$('#detClose').onclick = () => { $('#det').hidden = true; };
+$('#lc').onclick = drawReport;
+['#fy','#fqu','#fm','#fk','#fq','#fl'].forEach(s => $(s).onchange = drawReport);
+$('#fs').oninput = drawReport;
+$('#periodMode').onclick = e => {
+  const p = e.target.closest('.pill');
+  if(!p) return;
+  periodMode = p.dataset.pm;
+  document.querySelectorAll('#periodMode .pill').forEach(x => x.classList.toggle('on', x === p));
+  drawReport();
+};
+$('#btnThisMonth').onclick = () => {
+  const d = nowIso().slice(0, 10);
+  $('#fy').value = d.slice(0, 4);
+  $('#fm').value = d.slice(5, 7);
+  $('#fqu').value = '';
+  $('#df').value = ''; $('#dt').value = '';
+  drawReport();
+};
+$('#btnThisQuarter').onclick = () => {
+  const d = nowIso().slice(0, 10);
+  $('#fy').value = d.slice(0, 4);
+  $('#fqu').value = String(getQuarterNum(d));
+  $('#fm').value = '';
+  $('#df').value = ''; $('#dt').value = '';
+  drawReport();
+};
+$('#rs').onclick = () => { ['#fy','#fqu','#fm','#df','#dt','#fk','#fq','#fl','#fs'].forEach(s => $(s).value = ''); drawReport(); };
+$('#rf').onclick = () => fetchRows(true);
+
+function downloadCsv(cols, dataRows, filename){
+  const csvEsc = v => '"' + String(v==null?'':v).replace(/"/g,'""') + '"';
+  const lines = [cols.map(csvEsc).join(',')].concat(dataRows.map(row => row.map(csvEsc).join(',')));
+  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+function exportSummaryCsv(list, prefix){
+  if(!list.length){ toast('Không có dữ liệu để xuất báo cáo tổng hợp.'); return; }
+  const agg = {};
+  list.forEach(x => {
+    const ky = periodMode === 'month' ? x.month : x.quarter;
+    const k = `${ky}||${x.khoa}||${x.scaleName}`;
+    if(!agg[k]) agg[k] = { quarter:x.quarter, month:x.month, khoa:x.khoa, scaleName:x.scaleName, total:0, low:0, warn:0, high:0 };
+    const o = agg[k];
+    o.total++;
+    if(x.lv === 'high') o.high++;
+    else if(x.lv === 'warn') o.warn++;
+    else o.low++;
+  });
+  const cols = ['Quý','Tháng','Khoa / Đơn vị','Thang điểm','Tổng lượt','Bình thường / Nhẹ','Trung bình / Vừa','Cao / Nặng / Khẩn','Tỷ lệ cảnh báo cao (%)'];
+  const out = Object.values(agg).sort((a,b) => (b.month+a.khoa).localeCompare(a.month+b.khoa)).map(o => [
+    o.quarter, o.month, o.khoa, o.scaleName, o.total, o.low, o.warn, o.high,
+    o.total ? ((o.high / o.total) * 100).toFixed(1) + '%' : '0%'
+  ]);
+  downloadCsv(cols, out, `${prefix}_${nowIso().slice(0,10)}.csv`);
+}
+
+/* Xuất CSV UTF-8 có BOM để mở thẳng bằng Excel không lỗi tiếng Việt */
+$('#btnCsv').onclick = () => {
+  const r = filteredRows();
+  if(!r.length){ toast('Không có dữ liệu để xuất.'); return; }
+  const cols = ['Thời gian','Tháng','Quý','Khoa','Mã NB','Họ tên NB','Người đánh giá','Thời điểm','Thang điểm','Điểm','Đánh giá','Mức độ','Xử trí','Chi tiết','Ghi chú'];
+  downloadCsv(
+    cols,
+    r.map(x => [x.ts,x.month,x.quarter,x.khoa,x.maNB,x.tenNB,x.nguoi,x.thoiDiem,x.scaleName,x.scoreText,x.label,x.lv,x.action,x.detail,x.note]),
+    `Chi_tiet_thang_diem_DD_${nowIso().slice(0,10)}.csv`
+  );
+};
+
+$('#btnCsvSummary').onclick = () => {
+  exportSummaryCsv(filteredRows(), 'Bao_cao_tong_hop_Thang_Quy');
+};
+
+/* Dữ liệu mẫu nhiều tháng/quý để trình diễn hội đồng Sáng kiến */
+$('#btnDemo').onclick = () => {
+  const now = new Date();
+  const ym = (offset) => {
+    const dt = new Date(now.getFullYear(), now.getMonth() + offset, 15);
+    return `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-15`;
+  };
+  const d0 = nowIso().slice(0,10);
+  const d1 = ym(-1);
+  const d3 = ym(-3);
+  const sample = [
+    {ts:`${d0} 08:15`,d:d0,khoa:'Sản Thường',maNB:'BA260412',tenNB:'Nguyễn Thị Lan',nguoi:'HS. Lê Thị Mai',thoiDiem:'Sau phẫu thuật',group:'pain',scaleName:'Thang điểm đánh giá mức độ đau (VAS)',scoreText:'6/10',label:'Đau vừa',lv:'warn',action:'Thông báo BS điều trị cân nhắc giảm đau, đánh giá lại sau can thiệp.',detail:'VAS = 6/10 (Đau vừa)',note:'Đã báo BS cho thuốc giảm đau'},
+    {ts:`${d0} 08:30`,d:d0,khoa:'Nhi Hô Hấp - Thần Kinh',maNB:'BA260509',tenNB:'Trần Gia Bảo',nguoi:'ĐD. Phạm Lan Anh',thoiDiem:'Lúc nhận NB',group:'pain',scaleName:'Thang điểm đánh giá mức độ đau FLACC',scoreText:'7/10',label:'Khó chịu / Đau dữ dội',lv:'high',action:'Báo BS ngay để xử trí giảm đau tích cực và theo dõi sát.',detail:'Khuôn mặt: 2đ | Chân: 1đ | Hoạt động: 1đ | Khóc: 2đ | Động viên: 1đ',note:'Trẻ quấy khóc nhiều, đã báo BS'},
+    {ts:`${d0} 09:05`,d:d0,khoa:'Hồi sức tích cực - Chống độc',maNB:'BA260188',tenNB:'Lê Minh Tuấn',nguoi:'ĐD. Nguyễn Văn Nam',thoiDiem:'Tình trạng NB thay đổi',group:'risk',scaleName:'Điểm dấu hiệu cảnh báo sớm (NEWS 2)',scoreText:'6 điểm',label:'6 điểm — Ngưỡng đáp ứng KHẨN CẤP (≥5)',lv:'high',action:'Theo dõi tối thiểu mỗi giờ. ĐD ngay lập tức thông báo BS; Chuyển NB vào khu vực có thiết bị theo dõi.',detail:'Nhịp thở=24(2đ) | SpO2=92% [NoCOPD](2đ) | Oxy:Có(2đ) | HATT=115(0đ) | Mạch=88(0đ) | Nhiệt=37.5°C(0đ)',note:'Đã báo BS trực cấp cứu'},
+    {ts:`${d1} 09:40`,d:d1,khoa:'Sơ Sinh',maNB:'BA260331',tenNB:'Bé Nguyễn An Nhiên',nguoi:'ĐD. Võ Thị Thu',thoiDiem:'Sau thủ thuật',group:'pain',scaleName:'Thang điểm đánh giá mức độ đau NIPS',scoreText:'5/7',label:'Đau nặng',lv:'high',action:'Báo BS điều trị ngay để đánh giá nguyên nhân và can thiệp giảm đau kịp thời.',detail:'Vẻ mặt: 1đ | Khóc: 2đ | Kiểu thở: 1đ | Tay: 0đ | Chân: 0đ | Thức tỉnh: 1đ',note:'Đã ủ ấm, da kề da và báo BS'},
+    {ts:`${d1} 10:10`,d:d1,khoa:'Phụ Ngoại - KHHGĐ',maNB:'BA260615',tenNB:'Đoàn Ngọc Hân',nguoi:'HS. Trần Thị Ngọc',thoiDiem:'Kiểm tra ca trực',group:'risk',scaleName:'Thang đo đánh giá Viêm tĩnh mạch - VIPSCORE',scoreText:'Độ 02',label:'Viêm tĩnh mạch giai đoạn SỚM',lv:'warn',action:'RÚT Catheter ngay và đổi vị trí đặt mới nếu cần.',detail:'02 — Có Hai trong Ba dấu hiệu: Đau tại vị trí đặt kim luồn, Đỏ, Sưng',note:'Đã rút kim luồn tay phải, đặt lại tay trái'},
+    {ts:`${d3} 14:20`,d:d3,khoa:'Nhi Ngoại Tổng Hợp',maNB:'BA260092',tenNB:'Phạm Hoàng Khang',nguoi:'ĐD. Bùi Minh Hiếu',thoiDiem:'1. Lúc nhận NB',group:'risk',scaleName:'Thang điểm đánh giá nguy cơ té ngã (MORSE)',scoreText:'55 điểm',label:'Nguy cơ cao (≥ 45 điểm)',lv:'high',action:'Thực hiện đầy đủ quy trình phòng ngừa té ngã mức cao, có người nhà/ĐD hỗ trợ khi di chuyển, theo dõi sát.',detail:'Tiền sử té ngã: 25đ | Hỗ trợ đi lại: 15đ | Bệnh lý kèm: 15đ',note:'Đã gắn vòng tay cảnh báo và nâng thanh chắn giường'}
+  ].map(normalizeRec);
+  const cur = loadLocal();
+  saveLocal([...sample, ...cur]);
+  if(isGasHost() || getSheetApiUrl()){
+    rows = [...sample, ...rows];
+    populateFilters();
+    drawReport();
+    toast('Đã nạp 6 phiếu mẫu để xem thử (không ghi đè Google Sheet)!');
+  } else {
+    fetchRows(false);
+    toast('Đã nạp 6 phiếu đánh giá mẫu (nhiều Tháng và Quý)!');
+  }
+};
+
+$('#btnClear').onclick = () => {
+  if(!confirm('Xóa toàn bộ dữ liệu đánh giá lưu nội bộ trên thiết bị này?')) return;
+  memRows = [];
+  try{ localStorage.removeItem(LOCAL_KEY); }catch{}
+  fetchRows(false);
+  toast('Đã xóa dữ liệu nội bộ.');
+};
+
+/* Khởi động */
+drawCatalog();
+fetchRows(false);
+</script>
+</body>
+</html>
